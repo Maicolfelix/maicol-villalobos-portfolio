@@ -1,117 +1,51 @@
-const toggle = document.querySelector('.nav-toggle');
-const nav = document.querySelector('.navlinks');
-const links = document.querySelectorAll('.navlinks a');
-const buttons = document.querySelectorAll('.filter-button');
-const cards = document.querySelectorAll('.skill-card');
-const progress = document.querySelector('.scroll-progress');
-const revealItems = document.querySelectorAll('.reveal');
-const canvas = document.querySelector('.signal-canvas');
+// Sin librerías. Sin JavaScript, la página se lee completa con la primera escena.
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const quieto = matchMedia('(prefers-reduced-motion: reduce)');
 
-toggle?.addEventListener('click', () => {
-  const open = nav.classList.toggle('open');
-  toggle.setAttribute('aria-expanded', String(open));
-});
+const menu = $('.menu'), nav = $('#nav');
+const abrir = (si) => { nav.classList.toggle('abierto', si); menu.setAttribute('aria-expanded', String(si)); };
+menu.addEventListener('click', () => abrir(!nav.classList.contains('abierto')));
+nav.addEventListener('click', () => abrir(false));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('abierto')) { abrir(false); menu.focus(); } });
+new IntersectionObserver(([e]) => $('.cabeza').classList.toggle('lejos', !e.isIntersecting), { rootMargin: '-68px 0px 0px' }).observe($('.portada'));
 
-links.forEach((link) => {
-  link.addEventListener('click', () => {
-    nav.classList.remove('open');
-    toggle?.setAttribute('aria-expanded', 'false');
-  });
-});
+const secciones = new IntersectionObserver((l) => l.forEach((e) => { const a = $(`#nav a[href="#${e.target.id}"]`); if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }), { rootMargin: '-50% 0px -50%' });
+$$('#nav a').forEach((a) => secciones.observe($(a.getAttribute('href'))));
+const una = new IntersectionObserver((l) => l.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('vista'); una.unobserve(e.target); } }), { threshold: 0.25 });
+$$('.tiempo, .perfil dl').forEach((x) => una.observe(x));
 
-buttons.forEach((button) => {
-  button.addEventListener('click', () => {
-    const filter = button.dataset.filter;
-    buttons.forEach((item) => {
-      const active = item === button;
-      item.classList.toggle('active', active);
-      item.setAttribute('aria-selected', String(active));
-    });
-    cards.forEach((card) => {
-      const categories = card.dataset.category || '';
-      card.classList.toggle('is-hidden', filter !== 'all' && !categories.includes(filter));
-    });
-  });
-});
+// La dirección falsa se escribe letra por letra; los trozos impares son los que engañan.
+$$('[data-letras]').forEach((p) => { let i = 0; p.dataset.letras.split('|').forEach((t, k) => { const letras = [...t].map((l) => { const s = document.createElement('span'); s.textContent = l; s.style.setProperty('--i', i++); return s; }); if (k % 2) { const m = document.createElement('mark'); m.append(...letras); p.append(m); } else p.append(...letras); }); });
 
-const reveal = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('is-visible');
-      reveal.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
-revealItems.forEach((item, index) => {
-  item.style.transitionDelay = (Math.min(index % 6, 5) * 60) + 'ms';
-  reveal.observe(item);
-});
-
-function updateProgress() {
-  const total = document.documentElement.scrollHeight - window.innerHeight;
-  const pct = total > 0 ? (window.scrollY / total) * 100 : 0;
-  progress.style.width = pct + '%';
+// ---------- Recorrido del ataque: avanza solo mientras se ve, y se detiene al elegir un paso o al pausar ----------
+const demo = $('.demo'), pasos = $$('.ruta button'), escenas = $$('.escena'), pausa = $('.pausa'), DURA = 6500;
+let actual = 0, llevado = 0, antes = 0, andando = false, visible = false;
+function mostrar(n) {
+  actual = n; llevado = 0;
+  pasos.forEach((b, i) => { b.setAttribute('aria-selected', String(i === n)); b.tabIndex = i === n ? 0 : -1; b.classList.toggle('paso', i < n); b.style.setProperty('--v', i < n ? 1 : 0); });
+  escenas.forEach((e, i) => { e.hidden = i !== n; e.classList.toggle('activa', i === n); });
+  demo.dataset.paso = pasos[n].textContent.trim();
 }
-window.addEventListener('scroll', updateProgress, { passive: true });
-updateProgress();
-
-if (canvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const ctx = canvas.getContext('2d');
-  const palette = ['#e50914', '#ff3131', '#ffffff', '#5a5a62'];
-  let width = 0;
-  let height = 0;
-  let points = [];
-
-  function resize() {
-    width = canvas.width = Math.floor(window.innerWidth * window.devicePixelRatio);
-    height = canvas.height = Math.floor(window.innerHeight * window.devicePixelRatio);
-    canvas.style.width = window.innerWidth + 'px';
-    canvas.style.height = window.innerHeight + 'px';
-    const count = Math.min(36, Math.max(18, Math.floor(window.innerWidth / 42)));
-    points = Array.from({ length: count }, (_, index) => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.26 * window.devicePixelRatio,
-      vy: (Math.random() - 0.5) * 0.26 * window.devicePixelRatio,
-      color: palette[index % palette.length]
-    }));
-  }
-
-  function frame() {
-    ctx.clearRect(0, 0, width, height);
-    for (const point of points) {
-      point.x += point.vx;
-      point.y += point.vy;
-      if (point.x < 0 || point.x > width) point.vx *= -1;
-      if (point.y < 0 || point.y > height) point.vy *= -1;
-    }
-    for (let i = 0; i < points.length; i += 1) {
-      for (let j = i + 1; j < points.length; j += 1) {
-        const a = points[i];
-        const b = points[j];
-        const dx = a.x - b.x;
-        const dy = a.y - b.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        const limit = 160 * window.devicePixelRatio;
-        if (dist < limit) {
-          ctx.globalAlpha = (1 - dist / limit) * 0.18;
-          ctx.strokeStyle = i % 4 === 0 ? '#e50914' : '#ffffff';
-          ctx.lineWidth = 1 * window.devicePixelRatio;
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(b.x, b.y);
-          ctx.stroke();
-        }
-      }
-      ctx.globalAlpha = points[i].color === '#ffffff' ? 0.42 : 0.72;
-      ctx.fillStyle = points[i].color;
-      ctx.fillRect(points[i].x - 1.4, points[i].y - 1.4, 2.8, 2.8);
-    }
-    ctx.globalAlpha = 1;
-    requestAnimationFrame(frame);
-  }
-
-  window.addEventListener('resize', resize);
-  resize();
-  frame();
+function cuadro(t) {
+  if (!andando || !visible) return;
+  llevado += Math.min(t - antes, 100); antes = t;
+  if (llevado >= DURA) { if (actual === pasos.length - 1) { pasos[actual].style.setProperty('--v', 1); return marcha(false); } mostrar(actual + 1); }
+  pasos[actual].style.setProperty('--v', llevado / DURA);
+  requestAnimationFrame(cuadro);
 }
+function marcha(si) {
+  andando = si; pausa.textContent = si ? 'Pausar' : actual === pasos.length - 1 ? 'Repetir' : 'Continuar';
+  if (si && visible) { antes = performance.now(); requestAnimationFrame(cuadro); }
+}
+pausa.addEventListener('click', () => { if (!andando && actual === pasos.length - 1) mostrar(0); marcha(!andando); });
+pasos.forEach((b, i) => {
+  b.addEventListener('click', () => { mostrar(i); marcha(false); });
+  b.addEventListener('keydown', (e) => { const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: pasos.length - 1 }[e.key]; if (n === undefined) return; e.preventDefault(); const d = (n + pasos.length) % pasos.length; mostrar(d); marcha(false); pasos[d].focus(); });
+});
+mostrar(0);
+if (!quieto.matches) { pausa.hidden = false; andando = true; }
+escenas[0].classList.remove('activa');
+new IntersectionObserver(([e]) => { const entra = e.isIntersecting && !visible; visible = e.isIntersecting; if (entra) { escenas[actual].classList.add('activa'); if (andando) marcha(true); } }, { threshold: 0.35 }).observe(demo);
+
+const copiar = $('.copiar');
+if (navigator.clipboard) { copiar.hidden = false; copiar.addEventListener('click', async () => { let t = 'Correo copiado'; try { await navigator.clipboard.writeText($('.correo').textContent); } catch { t = 'No se pudo copiar'; } copiar.textContent = t; $('[role="status"]').textContent = t; setTimeout(() => { copiar.textContent = 'Copiar correo'; }, 2500); }); }

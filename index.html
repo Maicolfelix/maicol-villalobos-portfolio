@@ -5,237 +5,156 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Maicol Andrés Villalobos Cano</title>
     <meta name="description" content="Maicol Andrés Villalobos Cano, estudiante de último semestre de Ingeniería de Sistemas en Barranquilla: ciberseguridad, redes, soporte TI y bases de datos." />
-    <meta name="theme-color" content="#15131a" />
+    <meta name="theme-color" content="#c8101e" />
     <link rel="stylesheet" href="./styles.css" />
+    <script>document.documentElement.classList.add('js')</script>
   </head>
   <body>
-    <canvas class="signal-canvas" aria-hidden="true"></canvas>
-    <div class="scroll-progress" aria-hidden="true"></div>
-
-    <header class="topbar" aria-label="Navegación principal">
-      <a class="brand" href="#inicio" aria-label="Ir al inicio">
-        <span class="brand-mark" aria-hidden="true">MV</span>
-        <span>Maicol Villalobos</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">
-        <span></span><span></span><span></span>
-      </button>
-      <nav id="site-nav" class="navlinks" aria-label="Secciones">
-        <a href="#perfil">Perfil</a>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <header class="cabeza">
+      <a class="marca" href="#contenido">Maicol Villalobos</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+      <nav id="nav" aria-label="Secciones">
         <a href="#proyectos">Proyectos</a>
-        <a href="#habilidades">Habilidades</a>
-        <a href="#ruta">Ruta</a>
-        <a href="#certificaciones">Cursos</a>
+        <a href="#perfil">Perfil</a>
+        <a href="#formacion">Formación</a>
         <a href="#contacto">Contacto</a>
       </nav>
     </header>
 
-    <main id="inicio">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-copy reveal">
-          <p class="eyebrow">Ciberseguridad / Redes / Soporte TI</p>
-          <h1 id="hero-title">Maicol Andrés Villalobos Cano</h1>
-          <p class="hero-text">
-            Soy estudiante de último semestre de Ingeniería de Sistemas y Computación. Busco una práctica profesional donde pueda brindar soporte técnico, diagnosticar problemas en sistemas y redes y analizar información.
-          </p>
-          <div class="hero-actions" aria-label="Acciones principales">
-            <a class="button primary" href="#proyectos">Ver proyectos</a>
-            <a class="button secondary" href="#contacto">Contactar</a>
-            <a class="button secondary" href="./assets/maicol-villalobos-cv.pdf"><span aria-hidden="true">&darr;</span> Descargar CV</a>
+    <main id="contenido">
+      <section class="portada">
+        <div class="presenta">
+          <h1><span class="renglon"><span>Maicol Andrés</span></span> <span class="renglon"><span>Villalobos Cano</span></span></h1>
+          <p>Estudio Ingeniería de Sistemas y construyo herramientas para que un ataque no llegue lejos.</p>
+          <div class="botones">
+            <a class="boton lleno" href="#proyectos">Ver proyectos</a>
+            <a class="boton" href="./assets/maicol-villalobos-cv.pdf">Descargar CV</a>
           </div>
+          <p class="dato">En Barranquilla, Colombia. Disponible para práctica profesional.</p>
         </div>
-
-        <aside class="identity-card reveal" aria-label="Foto profesional y disponibilidad">
-          <div class="portrait-frame">
-            <img src="./assets/maicol-villalobos.jpg" width="400" height="400" alt="Retrato de Maicol Villalobos con gafas, traje oscuro y fondo claro" />
-          </div>
-          <div class="identity-meta">
-            <span>Barranquilla, Colombia</span>
-            <strong>Disponible para práctica profesional</strong>
-          </div>
-          <div class="identity-pulse" aria-label="Enfoques profesionales">
-            <span>Redes</span>
-            <span>Linux</span>
-            <span>Python</span>
-            <span>MySQL</span>
-          </div>
-        </aside>
+        <img class="retrato" src="./assets/maicol-villalobos.webp" width="400" height="362" alt="Retrato de Maicol Villalobos, con gafas y traje oscuro" />
       </section>
 
-      <section class="momentum-strip" aria-label="Conocimientos clave">
-        <div class="marquee-track">
-          <span>Python</span><span>SQL</span><span>MySQL</span><span>Linux</span><span>Docker</span><span>Microsoft Azure</span><span>Seguridad de redes</span><span>C++</span><span>Google Workspace</span><span>Scrum</span>
-          <span>Python</span><span>SQL</span><span>MySQL</span><span>Linux</span><span>Docker</span><span>Microsoft Azure</span><span>Seguridad de redes</span><span>C++</span><span>Google Workspace</span><span>Scrum</span>
+      <section class="proyectos" id="proyectos" aria-labelledby="t-proyectos">
+        <div class="titular">
+          <h2 id="t-proyectos">Un ataque avanza por pasos. Hice una herramienta para cortar cada uno.</h2>
+          <a class="boton" href="./seguridad.html">Ver los cinco proyectos</a>
         </div>
-      </section>
 
-      <section class="quick-grid" aria-label="Resumen profesional">
-        <article class="reveal">
-          <span class="stat">01</span>
-          <strong>Datos con criterio</strong>
-          <p>Python, SQL y bases relacionales con MySQL.</p>
-        </article>
-        <article class="reveal">
-          <span class="stat">02</span>
-          <strong>Sistemas y redes</strong>
-          <p>Soporte técnico, diagnóstico, Linux y Docker.</p>
-        </article>
-        <article class="reveal">
-          <span class="stat">03</span>
-          <strong>Seguridad en la práctica</strong>
-          <p>Cinco herramientas propias, del correo falso a la copia de seguridad.</p>
-        </article>
-      </section>
+        <div class="demo">
+          <div class="ruta" role="tablist" aria-label="Pasos de un ataque">
+            <button role="tab" id="p1" aria-controls="e1" aria-selected="true"><span>Engañan a alguien</span></button>
+            <button role="tab" id="p2" aria-controls="e2" aria-selected="false" tabindex="-1"><span>Entran a la red</span></button>
+            <button role="tab" id="p3" aria-controls="e3" aria-selected="false" tabindex="-1"><span>Buscan un equipo descuidado</span></button>
+            <button role="tab" id="p4" aria-controls="e4" aria-selected="false" tabindex="-1"><span>Lo toman de madrugada</span></button>
+            <button role="tab" id="p5" aria-controls="e5" aria-selected="false" tabindex="-1"><span>Cifran los archivos</span></button>
+          </div>
 
-      <section class="section split" id="perfil" aria-labelledby="perfil-title">
-        <div class="section-title reveal">
-          <p class="section-kicker">Perfil profesional</p>
-          <h2 id="perfil-title">Un perfil joven, técnico y atento al detalle.</h2>
-        </div>
-        <div class="rich-text reveal">
-          <p>
-            Mi formación incluye redes, entornos Linux, programación en Python y bases de datos relacionales con MySQL. La complemento con estudios en ciberseguridad y seguridad digital, con énfasis en seguridad de redes y gestión de riesgos.
-          </p>
-          <p>
-            Me gusta llevar lo que estudio a herramientas que se puedan usar, y explicar lo técnico de forma que cualquiera lo entienda. Hablo español y tengo inglés conversacional.
-          </p>
-        </div>
-      </section>
-
-      <section class="section" id="proyectos" aria-labelledby="proyectos-title">
-        <div class="section-heading compact reveal">
-          <p class="section-kicker">Proyectos</p>
-          <h2 id="proyectos-title">Lo que he construido.</h2>
-        </div>
-        <div class="projects">
-          <a class="project reveal" href="./seguridad.html">
-            <img src="./assets/seguridad/vigia.jpg" width="1266" height="847" loading="lazy" alt="Mapa de una red de ejemplo: ocho equipos reconocidos y dos desconocidos" />
-            <div>
-              <h3>Cinco herramientas de seguridad</h3>
-              <p>Correos falsos, intrusos en la red, equipos descuidados, accesos sospechosos y copias que no sirven: una herramienta para cada momento de un ataque.</p>
-              <span class="project-link">Ver los cinco proyectos</span>
+          <div class="escena activa" role="tabpanel" id="e1" aria-labelledby="p1" style="--c: #ffe14d">
+            <div class="dibujo" aria-hidden="true">
+              <p class="direccion" data-letras="micros|0|ft|-login|.com"></p>
+              <p class="real">La dirección real es <b>microsoft.com</b></p>
             </div>
-          </a>
-          <a class="project project-text reveal" href="https://github.com/Maicolfelix/academic-planner">
-            <div>
-              <h3>Academic Planner</h3>
-              <p>Aplicación web de planeación académica con React, TypeScript, Node.js y PostgreSQL. Lee horarios desde imágenes y PDF, funciona como aplicación instalable y tiene pruebas automáticas.</p>
-              <span class="project-link">Ver el código en GitHub</span>
+            <div class="cuenta"><h3>Guardián contra phishing</h3><p>Marca las letras falsas de una dirección antes de que alguien escriba su clave.</p><a href="./seguridad.html#guardian">Cómo funciona<span class="oculto"> Guardián</span></a></div>
+          </div>
+
+          <div class="escena" role="tabpanel" id="e2" aria-labelledby="p2" hidden style="--c: #badce5">
+            <div class="dibujo" aria-hidden="true">
+              <svg viewBox="0 0 640 380">
+                <ellipse class="cerca" cx="290" cy="190" rx="230" ry="160" />
+                <g class="cables"><path d="M290 190 130 130M290 190 200 300M290 190 330 70M290 190 440 130M290 190 410 285" pathLength="1" /></g>
+                <g class="equipos"><circle cx="130" cy="130" r="20" /><circle cx="200" cy="300" r="20" /><circle cx="330" cy="70" r="20" /><circle cx="440" cy="130" r="20" /><circle cx="410" cy="285" r="20" /></g>
+                <circle class="router" cx="290" cy="190" r="32" /><path class="ondas" d="M276 188a20 20 0 0 1 28 0M282 196a11 11 0 0 1 16 0M290 204v.1" />
+                <g class="intruso"><path d="M322 190H560" pathLength="1" /><circle cx="576" cy="190" r="26" /><text x="576" y="201">?</text></g>
+                <text class="rotulo" x="576" y="246">Desconocido</text>
+              </svg>
             </div>
-          </a>
+            <div class="cuenta"><h3>Vigía de red</h3><p>Dibuja quién está conectado y avisa cuando entra un equipo que no reconoces.</p><a href="./seguridad.html#vigia">Cómo funciona<span class="oculto"> Vigía de red</span></a></div>
+          </div>
+
+          <div class="escena" role="tabpanel" id="e3" aria-labelledby="p3" hidden style="--c: #dfe7eb">
+            <div class="dibujo" aria-hidden="true">
+              <ul class="senales">
+                <li class="bien"><i></i><span>Firewall</span></li><li class="bien"><i></i><span>Antivirus</span></li><li class="mirar"><i></i><span>Bloqueo</span></li><li class="bien"><i></i><span>Cuentas</span></li><li class="urgente"><i></i><span>Carpetas</span></li>
+              </ul>
+            </div>
+            <div class="cuenta"><h3>Chequeo de equipos</h3><p>Revisa 12 puntos de un Windows y los muestra como señales de tránsito, con los pasos para arreglarlos.</p><a href="./seguridad.html#chequeo">Cómo funciona<span class="oculto"> Chequeo de equipos</span></a></div>
+          </div>
+
+          <div class="escena noche" role="tabpanel" id="e4" aria-labelledby="p4" hidden style="--c: #14213d">
+            <div class="dibujo" aria-hidden="true">
+              <ol class="huellas">
+                <li><b>02:11</b>Fallan 46 claves</li><li><b>02:18</b>Una funciona y entran</li><li><b>02:21</b>Se apaga el antivirus</li><li><b>02:24</b>Aparece una cuenta nueva</li><li><b>02:40</b>Borran el registro</li>
+              </ol>
+            </div>
+            <div class="cuenta"><h3>Detective de accesos</h3><p>Une las pistas de los registros de Windows y cuenta qué pasó, a qué hora y qué hacer.</p><a href="./seguridad.html#detective">Cómo funciona<span class="oculto"> Detective de accesos</span></a></div>
+          </div>
+
+          <div class="escena" role="tabpanel" id="e5" aria-labelledby="p5" hidden style="--c: #d3e9e2">
+            <div class="dibujo" aria-hidden="true">
+              <div class="copias"><i style="--h: 5"></i><i style="--h: 6"></i><i style="--h: 7"></i><i class="buena" style="--h: 8"></i><i class="rota" style="--h: 8"></i><i class="rota" style="--h: 8"></i><p>Hasta aquí puedes volver</p></div>
+            </div>
+            <div class="cuenta"><h3>Guardacopias</h3><p>Prueba si una copia de seguridad se puede recuperar y dice hasta qué día podrías volver.</p><a href="./seguridad.html#guardacopias">Cómo funciona<span class="oculto"> Guardacopias</span></a></div>
+          </div>
+          <button class="pausa" type="button" hidden>Pausar</button>
         </div>
+
+        <a class="otro" href="https://github.com/Maicolfelix/academic-planner">
+          <h3>Academic Planner</h3>
+          <p>Aplicación web para organizar la universidad. Lee horarios desde imágenes y PDF, se instala como una aplicación y tiene pruebas automáticas. React, TypeScript, Node.js y PostgreSQL.</p>
+          <span>Ver el código en GitHub</span>
+        </a>
       </section>
 
-      <section class="section" id="habilidades" aria-labelledby="skills-title">
-        <div class="section-heading reveal">
-          <p class="section-kicker">Habilidades</p>
-          <h2 id="skills-title">Conocimientos que conectan personas, sistemas y seguridad.</h2>
-        </div>
-
-        <div class="skill-filter reveal" role="tablist" aria-label="Filtrar habilidades">
-          <button class="filter-button active" type="button" data-filter="all" role="tab" aria-selected="true">Todo</button>
-          <button class="filter-button" type="button" data-filter="datos" role="tab" aria-selected="false">Datos</button>
-          <button class="filter-button" type="button" data-filter="soporte" role="tab" aria-selected="false">Soporte</button>
-          <button class="filter-button" type="button" data-filter="seguridad" role="tab" aria-selected="false">Seguridad</button>
-        </div>
-
-        <div class="skills-board">
-          <article class="skill-card accent-coral reveal" data-category="seguridad">
-            <div class="skill-icon" aria-hidden="true">SEC</div>
-            <h3>Ciberseguridad</h3>
-            <p>Seguridad de redes, gestión del riesgo y prevención de amenazas.</p>
-          </article>
-          <article class="skill-card accent-cyan reveal" data-category="datos">
-            <div class="skill-icon" aria-hidden="true">SQL</div>
-            <h3>Programación y datos</h3>
-            <p>Python, SQL, MySQL, bases de datos relacionales y C++.</p>
-          </article>
-          <article class="skill-card accent-lime reveal" data-category="soporte">
-            <div class="skill-icon" aria-hidden="true">TI</div>
-            <h3>Sistemas, contenedores y nube</h3>
-            <p>Linux, Docker y Microsoft Azure.</p>
-          </article>
-          <article class="skill-card accent-violet reveal" data-category="datos soporte">
-            <div class="skill-icon" aria-hidden="true">DEV</div>
-            <h3>Herramientas y metodologías</h3>
-            <p>Git, GitHub, Google Workspace y Scrum.</p>
-          </article>
-        </div>
+      <section class="perfil" id="perfil" aria-labelledby="t-perfil">
+        <h2 id="t-perfil">Busco una práctica donde pueda dar soporte técnico, diagnosticar problemas en sistemas y redes, y analizar información.</h2>
+        <dl>
+          <div><dt>Ciberseguridad</dt><dd>Seguridad de redes, gestión del riesgo y prevención de amenazas</dd></div>
+          <div><dt>Programación y datos</dt><dd>Python, SQL, MySQL, bases de datos relacionales y C++</dd></div>
+          <div><dt>Sistemas y nube</dt><dd>Linux, Docker y Microsoft Azure</dd></div>
+          <div><dt>Herramientas</dt><dd>Git, GitHub, Google Workspace y Scrum</dd></div>
+          <div><dt>Forma de trabajar</dt><dd>Atención al detalle, organización y explicaciones que cualquiera entiende</dd></div>
+          <div><dt>Idiomas</dt><dd>Español e inglés conversacional</dd></div>
+        </dl>
       </section>
 
-      <section class="section route" id="ruta" aria-labelledby="route-title">
-        <div class="section-heading reveal">
-          <p class="section-kicker">Ruta académica</p>
-          <h2 id="route-title">Último semestre, con más estudio en seguridad.</h2>
-        </div>
+      <section class="formacion" id="formacion" aria-labelledby="t-formacion">
+        <h2 id="t-formacion">Último semestre, y más estudio en seguridad</h2>
+        <!-- Cada barra va en meses desde enero de 2021: --a empieza, --b termina. -->
+        <ol class="tiempo">
+          <li style="--a: 0; --b: 12"><div><strong>Bachiller Académico</strong><span>Colegio INCA. Enero a diciembre de 2021</span></div><i></i></li>
+          <li style="--a: 12; --b: 78"><div><strong>Ingeniería de Sistemas y Computación</strong><span>Corporación Universitaria Latinoamericana. Enero de 2022 a junio de 2027</span></div><i></i></li>
+          <li style="--a: 69; --b: 85"><div><strong>Técnico en Seguridad Digital</strong><span>SENA. Octubre de 2026 a enero de 2028, en curso</span></div><i></i></li>
+          <li style="--a: 69; --b: 72"><div><strong>Diplomado en Ciberseguridad</strong><span>Corporación Universitaria Latinoamericana. Desde octubre de 2026</span></div><i></i></li>
+        </ol>
+        <div class="anos" aria-hidden="true"><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span><span>2027</span></div>
 
-        <div class="timeline">
-          <article class="timeline-item reveal">
-            <span class="timeline-date">Enero 2022 - Junio 2027</span>
-            <h3>Ingeniería de Sistemas y Computación</h3>
-            <p>Corporación Universitaria Latinoamericana (CUL), Barranquilla. Último semestre.</p>
-          </article>
-          <article class="timeline-item reveal">
-            <span class="timeline-date">Octubre 2026 - Enero 2028</span>
-            <h3>Técnico en Seguridad Digital</h3>
-            <p>SENA, Barranquilla. En curso.</p>
-          </article>
-          <article class="timeline-item reveal">
-            <span class="timeline-date">Octubre 2026 - Actualidad</span>
-            <h3>Diplomado en Ciberseguridad</h3>
-            <p>CUL, Barranquilla.</p>
-          </article>
-          <article class="timeline-item reveal">
-            <span class="timeline-date">Enero 2021 - Diciembre 2021</span>
-            <h3>Bachiller académico</h3>
-            <p>Colegio INCA, Barranquilla.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section certs" id="certificaciones" aria-labelledby="certs-title">
-        <div class="section-heading compact reveal">
-          <p class="section-kicker">Certificaciones y cursos</p>
-          <h2 id="certs-title">Aprendizaje constante, sin ruido.</h2>
-        </div>
-        <div class="cert-grid">
-          <article class="reveal"><span>Oct. 2026</span><strong>Redes y Seguridad</strong><p>SENA</p></article>
-          <article class="reveal"><span>Oct. 2026</span><strong>Redes y Medios de Transmisión</strong><p>SENA</p></article>
-          <article class="reveal"><span>Ago. 2026</span><strong>Gestión del Riesgo de Ciberseguridad Organizacional</strong><p>SENA</p></article>
-          <article class="reveal"><span>Ago. 2026</span><strong>Mitigación y Prevención de Amenazas en Ciberseguridad</strong><p>SENA</p></article>
-          <article class="reveal"><span>Jul. 2026</span><strong>Apropiación de los Conceptos en Ciberseguridad</strong><p>SENA</p></article>
-          <article class="reveal"><span>Jul. - oct. 2025</span><strong>English Does Work, niveles 1 a 7</strong><p>SENA</p></article>
-          <article class="reveal"><span>Dic. 2024</span><strong>Construcción de Bases de Datos con MySQL</strong><p>SENA</p></article>
-          <article class="reveal"><span>Mar. 2024</span><strong>Estructura del Lenguaje de Programación C++, nivel I</strong><p>SENA</p></article>
-          <article class="reveal"><span>Sept. 2022</span><strong>Diseño, Liquidación y Pago de Nómina</strong><p>SENA</p></article>
-        </div>
-      </section>
-
-      <section class="section proof" aria-labelledby="proof-title">
-        <div class="section-title reveal">
-          <p class="section-kicker">Forma de trabajar</p>
-          <h2 id="proof-title">Orden, comunicación y ganas de aprender.</h2>
-        </div>
-        <div class="proof-list">
-          <article class="reveal"><h3>Aprendizaje rápido</h3><p>Capacidad para seguir instrucciones, documentar avances y adaptarme a procesos nuevos.</p></article>
-          <article class="reveal"><h3>Atención al detalle</h3><p>Revisión de información, consistencia en registros y cuidado en tareas repetitivas.</p></article>
-          <article class="reveal"><h3>Servicio claro</h3><p>Escucha activa y explicación sencilla de información técnica.</p></article>
-        </div>
-      </section>
-
-      <section class="contact reveal" id="contacto" aria-labelledby="contact-title">
-        <div>
-          <p class="section-kicker">Contacto</p>
-          <h2 id="contact-title">Hablemos de una oportunidad.</h2>
-          <p>Estoy en Barranquilla, Colombia, y busco una práctica profesional en ciberseguridad, redes, soporte TI o bases de datos.</p>
-        </div>
-        <div class="contact-card">
-          <a href="mailto:villalobosmaicol022@outlook.com">villalobosmaicol022@outlook.com</a>
-          <a href="https://github.com/Maicolfelix">github.com/Maicolfelix</a>
-          <span>Barranquilla, Colombia</span>
-        </div>
+        <h3>Cursos del SENA</h3>
+        <ul class="cursos">
+          <li><span>Oct. 2026</span>Redes y Seguridad</li>
+          <li><span>Oct. 2026</span>Redes y Medios de Transmisión</li>
+          <li><span>Ago. 2026</span>Gestión del Riesgo de Ciberseguridad Organizacional</li>
+          <li><span>Ago. 2026</span>Mitigación y Prevención de Amenazas en Ciberseguridad</li>
+          <li><span>Jul. 2026</span>Apropiación de los Conceptos en Ciberseguridad</li>
+          <li><span>Oct. 2025</span>English Does Work, niveles 1 a 7</li>
+          <li><span>Dic. 2024</span>Construcción de Bases de Datos con MySQL</li>
+          <li><span>Mar. 2024</span>Estructura del Lenguaje de Programación C++, nivel I</li>
+          <li><span>Sept. 2022</span>Diseño, Liquidación y Pago de Nómina</li>
+        </ul>
       </section>
     </main>
+
+    <footer class="contacto" id="contacto">
+      <h2>Hablemos</h2>
+      <a class="correo" href="mailto:villalobosmaicol022@outlook.com">villalobosmaicol022<wbr />@outlook.com</a>
+      <div class="botones">
+        <button class="boton lleno copiar" type="button" hidden>Copiar correo</button>
+        <a class="boton" href="https://github.com/Maicolfelix">GitHub</a>
+        <a class="boton" href="./assets/maicol-villalobos-cv.pdf">Descargar CV</a>
+      </div>
+      <p class="oculto" role="status"></p>
+    </footer>
     <script src="./script.js"></script>
   </body>
 </html>
