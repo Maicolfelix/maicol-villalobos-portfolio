@@ -1,5 +1,6 @@
-# Maicol Andres Villalobos Cano
+# Maicol Andrés Villalobos Cano
 
-Pagina de presentacion profesional para GitHub Pages.
+Página de presentación profesional para GitHub Pages.
 
-Incluye perfil, habilidades, ruta academica, certificaciones, contacto y enlace al CV.
+- `index.html`: perfil, proyectos, habilidades, ruta académica, cursos, contacto y enlace al CV.
+- `seguridad.html`: cinco herramientas de seguridad, con capturas de ejemplo. Los datos de las imágenes son inventados.

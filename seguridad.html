@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cinco herramientas de seguridad | Maicol Villalobos</title>
+    <meta name="description" content="Cinco herramientas para frenar un ataque: correos falsos, intrusos en la red, equipos descuidados, accesos sospechosos y copias de seguridad que no sirven." />
+    <meta name="theme-color" content="#15131a" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./seguridad.css" />
+  </head>
+  <body class="seguridad">
+    <header class="topbar">
+      <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true">MV</span><span>Maicol Villalobos</span></a>
+      <nav class="navlinks" aria-label="Principal"><a href="./index.html">Mi perfil</a><a href="./index.html#contacto">Contacto</a></nav>
+    </header>
+
+    <main>
+      <section class="apertura">
+        <h1>Cinco herramientas para frenar un ataque, paso a paso</h1>
+        <p>Muchos ataques empiezan con un engaño y terminan con los archivos cifrados. Hice una herramienta para cada momento. Todas explican, en palabras sencillas, qué está pasando y qué hacer.</p>
+        <ol class="camino">
+          <li><a href="#guardian"><span>Engañan a alguien</span><strong>Guardián</strong></a></li>
+          <li><a href="#vigia"><span>Entran a la red</span><strong>Vigía de red</strong></a></li>
+          <li><a href="#chequeo"><span>Buscan un equipo descuidado</span><strong>Chequeo de equipos</strong></a></li>
+          <li><a href="#detective"><span>Lo toman y borran huellas</span><strong>Detective de accesos</strong></a></li>
+          <li><a href="#guardacopias"><span>Cifran los archivos</span><strong>Guardacopias</strong></a></li>
+        </ol>
+      </section>
+
+      <div class="casos">
+        <article class="caso" id="guardian" style="--c: #ffe14d">
+          <h2>¿Y si alguien cae en un correo falso?</h2>
+          <a class="captura" href="./assets/seguridad/guardian.jpg"><img src="./assets/seguridad/guardian.jpg" width="1200" height="800" alt="Aviso amarillo que compara micros0ft-login.com con microsoft.com y marca en rojo las letras falsas" /></a>
+          <div class="texto">
+            <h3>Guardián contra phishing</h3>
+            <p>Una extensión para Chrome y Edge avisa cuando un sitio imita a otro. Si alguien escribe la clave de la empresa donde no debe, cierra la página y le avisa a TI.</p>
+            <p>Desde un panel, TI bloquea sitios para todos, vigila dominios parecidos al suyo y envía simulacros. Los cambios de cuenta de un proveedor necesitan dos personas.</p>
+            <h4>Lo más difícil</h4>
+            <p>Reconocer la clave corporativa sin guardarla. En el equipo solo queda una huella que sirve para compararla.</p>
+            <p class="ficha">JavaScript, Node.js, SQLite. 45 pruebas. Falta probarlo en una empresa real.</p>
+            <a class="project-link" href="https://github.com/Maicolfelix/guardian-phishing">Ver el código en GitHub</a>
+          </div>
+        </article>
+
+        <article class="caso" id="vigia" style="--c: #badce5">
+          <h2>¿Quién está conectado a tu red?</h2>
+          <a class="captura" href="./assets/seguridad/vigia.jpg"><img src="./assets/seguridad/vigia.jpg" width="1266" height="847" loading="lazy" alt="Mapa de una red: los equipos reconocidos están dentro de un círculo y dos desconocidos quedan afuera, en magenta" /></a>
+          <div class="texto">
+            <h3>Vigía de red</h3>
+            <p>Dibuja un mapa con todos los equipos. Los que no reconoces quedan fuera de la línea, y un triángulo marca los que tienen una puerta abierta que conviene revisar.</p>
+            <p>Avisa cuando entra alguien nuevo y te guía para sacarlo desde tu router. Solo revisa redes que confirmas como tuyas.</p>
+            <h4>Lo más difícil</h4>
+            <p>Muchos aparatos no dicen su nombre. El Vigía junta otras pistas para saber qué son, y aclara que son pistas y no pruebas.</p>
+            <p class="ficha">JavaScript, Node.js, SQLite. 19 pruebas. En uso real solo lo he probado en Windows.</p>
+            <p class="privado">El código todavía es privado.</p>
+          </div>
+        </article>
+
+        <article class="caso" id="chequeo" style="--c: #f3b51f">
+          <h2>¿Qué tan descuidado está este computador?</h2>
+          <a class="captura" href="./assets/seguridad/chequeo.jpg"><img src="./assets/seguridad/chequeo.jpg" width="1280" height="730" loading="lazy" alt="Informe con doce señales de tránsito sobre una carretera: una roja, tres amarillas y ocho verdes" /></a>
+          <div class="texto">
+            <h3>Chequeo de equipos Windows</h3>
+            <p>Revisa 12 puntos, como actualizaciones, antivirus, cifrado y permisos, y los muestra como señales de tránsito. Cada problema trae los pasos para arreglarlo.</p>
+            <p>Se abre con doble clic, solo mira y compara el antes y el después.</p>
+            <h4>Lo más difícil</h4>
+            <p>No dar una tranquilidad falsa. Si Windows no deja leer un dato, sale en gris y nunca en verde.</p>
+            <p class="ficha">PowerShell, JavaScript. 12 pruebas. Falta probarlo en Windows 10 y en un equipo de empresa.</p>
+            <p class="privado">El código todavía es privado.</p>
+          </div>
+        </article>
+
+        <article class="caso" id="detective" style="--c: #a7d3f2">
+          <h2>¿Alguien entró? ¿Qué hizo después?</h2>
+          <a class="captura" href="./assets/seguridad/detective.jpg"><img src="./assets/seguridad/detective.jpg" width="1360" height="1780" loading="lazy" alt="Informe de una intrusión inventada: calendario de horas de uso y los pasos del ataque, desde 46 claves fallidas hasta el borrado del registro" /></a>
+          <div class="texto">
+            <h3>Detective de accesos</h3>
+            <p>Lee los registros de Windows y une las pistas en una historia: claves fallidas, una entrada, una cuenta nueva, el antivirus apagado y el registro borrado.</p>
+            <p>Dice a qué hora fue cada paso, cuándo podría ser normal y qué hacer.</p>
+            <h4>Lo más difícil</h4>
+            <p>Separar un ataque del ruido. En un equipo real aparecieron decenas de claves fallidas que no eran de un intruso, sino de un error conocido del navegador. Ahora las distingue.</p>
+            <p class="ficha">PowerShell, JavaScript. 18 pruebas. Una simula un ataque en un Windows desechable y comprueba que lo descubra.</p>
+            <p class="privado">El código todavía es privado.</p>
+          </div>
+        </article>
+
+        <article class="caso" id="guardacopias" style="--c: #2a8c74">
+          <h2>Si todo falla, ¿se puede recuperar?</h2>
+          <a class="captura" href="./assets/seguridad/guardacopias.jpg"><img src="./assets/seguridad/guardacopias.jpg" width="1209" height="899" loading="lazy" alt="Línea de tiempo de copias inventadas: las dos últimas están cifradas y una flecha señala la última buena, del 29 de diciembre" /></a>
+          <div class="texto">
+            <h3>Guardacopias</h3>
+            <p>Comprueba si una copia de seguridad serviría contra un ransomware. Saca archivos de la copia, mira si abren y dice hasta qué día podrías volver.</p>
+            <p>También cuenta el trabajo que perderías hoy y avisa si la copia está en el mismo disco que los archivos.</p>
+            <h4>Lo más difícil</h4>
+            <p>Con ciertas rutas de Windows daba por bueno un archivo cambiado. Lo descubrió una prueba automática en otro equipo, y ahora ese caso tiene la suya.</p>
+            <p class="ficha">PowerShell, JavaScript. 14 pruebas. Falta probarlo con un disco externo y una red de verdad.</p>
+            <p class="privado">El código todavía es privado.</p>
+          </div>
+        </article>
+      </div>
+
+      <section class="como">
+        <h2>Cómo las hice</h2>
+        <div>
+          <p>Las construí con Claude Code como asistente de programación. Yo elegí los problemas, probé las herramientas y pedí los cambios.</p>
+          <p>No usan librerías externas. Suman 108 pruebas automáticas, que GitHub corre con cada cambio, y cada proyecto explica lo que no hace.</p>
+          <p>Todos los nombres, equipos y ataques de las imágenes son inventados.</p>
+          <a class="button primary" href="./index.html#contacto">Contactar</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
